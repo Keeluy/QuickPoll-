@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание опроса</title>
+</head>
+<body>
+    <h1>Создать новый опрос</h1>
+    <form method="post">
+        <input type="text" name="title" placeholder="Тема опроса" required><br><br>
+        <div id="options">
+            <input type="text" name="option_text" placeholder="Вариант ответа"><br><br>
+        </div>
+        <button type="button" onclick="addOption()">Добавить вариант</button><br><br>
+        <button type="submit">Создать опрос</button>
+    </form>
+    <script>
+        function addOption() {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.name = 'option_text';
+            input.placeholder = 'Вариант ответа';
+            const br = document.createElement('br');
+            const container = document.getElementById('options');
+            container.appendChild(input);
+            container.appendChild(br);
+        }
+    </script>
+</body>
+</html>
